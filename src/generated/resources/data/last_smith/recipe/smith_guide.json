@@ -16,10 +16,10 @@
     }
   ],
   "result": {
-    "id": "patchouli:guide_book",
-    "count": 1,
     "components": {
       "patchouli:book": "last_smith:smith_guide"
-    }
+    },
+    "count": 1,
+    "id": "patchouli:guide_book"
   }
 }

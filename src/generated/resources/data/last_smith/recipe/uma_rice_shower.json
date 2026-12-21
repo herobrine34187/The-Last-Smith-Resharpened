@@ -6,7 +6,7 @@
     }
   ],
   "type": "slashblade:shaped_blade",
-  "blade": "blades_derby:uma_cafe",
+  "blade": "blades_derby:uma_rice_shower",
   "category": "equipment",
   "key": {
     "B": {
@@ -20,7 +20,7 @@
       }
     },
     "D": {
-      "tag": "c:dyes/black"
+      "tag": "c:dyes/pink"
     },
     "J": {
       "item": "umapyoi:jewel"

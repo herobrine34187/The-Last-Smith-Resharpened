@@ -6,7 +6,7 @@
     }
   ],
   "type": "slashblade:shaped_blade",
-  "blade": "blades_derby:uma_tachyon",
+  "blade": "last_smith:amagumo_munin",
   "category": "equipment",
   "key": {
     "B": {
@@ -15,11 +15,11 @@
         "slashblade:slashblade"
       ],
       "request": {
-        "name": "last_smith:amagumo_munin"
+        "name": "blades_derby:uma_tachyon"
       }
     },
     "D": {
-      "tag": "c:dyes/purple"
+      "tag": "c:dyes/light_gray"
     },
     "J": {
       "item": "umapyoi:jewel"

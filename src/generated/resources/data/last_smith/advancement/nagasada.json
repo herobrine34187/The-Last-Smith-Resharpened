@@ -39,6 +39,7 @@
           "carryType": "default",
           "comboRoot": "slashblade:standby",
           "defaultBewitched": false,
+          "defaultSwordTypes": [],
           "effectColor": -13421569,
           "effectColorInverse": false,
           "killCount": 0,

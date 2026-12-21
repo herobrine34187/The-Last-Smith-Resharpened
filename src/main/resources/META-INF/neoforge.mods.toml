@@ -30,6 +30,15 @@ description='''${mod_description}'''
     ordering="AFTER"
     side="BOTH"
 
+# 2026-12-21:14-40 Optional SJAP dependency; 2.0.1+ is required for SlashBlade 2.2.3 and the animation registration update.
+# 2026-12-21:14-40 可选 SJAP 依赖；2.0.1+ 适配 SlashBlade 2.2.3 与动画注册更新。
+[[dependencies.${mod_id}]]
+    modId="slashblade_addon"
+    type="optional"
+    versionRange="[2.0.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[dependencies.${mod_id}]]
     modId="mysterious_mountain_lib"
     type="required"

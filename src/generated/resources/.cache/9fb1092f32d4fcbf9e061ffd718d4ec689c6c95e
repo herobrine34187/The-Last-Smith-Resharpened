@@ -1,7 +1,12 @@
-// 1.21.1	2026-11-16T13:26:43.3347398	Recipes
+// 1.21.1	2026-12-21T14:24:21.4924694	Recipes
 ad0c8a31be9bea7f9d225d194223b3a29de097b5 data/last_smith/advancement/recipes/combat/eievui.json
+c5550c7e53153b29d39c90f9e2de25c0b58272e7 data/last_smith/advancement/recipes/combat/munin_from_tachyon.json
 51860e0c116d1999acfd462bb352bb52502f5da3 data/last_smith/advancement/recipes/combat/oboro_muramasa.json
 6b9572a55eb5890fba23b986e3117b74ec211d6a data/last_smith/advancement/recipes/combat/sweapon.json
+e5fe0813cf74627bbf41337552334a5371ba6616 data/last_smith/advancement/recipes/combat/uma_cafe.json
+9c98bcaf0b88cc6b55c09cf191bfdcd88b0f5b92 data/last_smith/advancement/recipes/combat/uma_digital.json
+07a702fe3967e89e0133bd7a6d11a0fff6294b8a data/last_smith/advancement/recipes/combat/uma_rice_shower.json
+0c0dac24279e20d75a561a0ac396e103d1c6c8d5 data/last_smith/advancement/recipes/combat/uma_tachyon.json
 c46503af0354c1970c83cbe40288ec7f559508b9 data/last_smith/advancement/recipes/misc/amagumo_kaze.json
 83d848d18f5262b6b955c8d9dae83d0cf88a04b8 data/last_smith/advancement/recipes/misc/amagumo_kumo.json
 d00b6b9e52e20e85db1a4adab56408260b5c8740 data/last_smith/advancement/recipes/misc/amagumo_munin.json
@@ -16,6 +21,7 @@ bf733193bab9be3be5452ef11bc031aec54097e7 data/last_smith/advancement/recipes/mis
 6d8f0fb701aa6b8a764056e9c4c66acddbab0246 data/last_smith/advancement/recipes/misc/blade_step_3.json
 8befcf8e8aa144d6ae0675655091734af53ea272 data/last_smith/advancement/recipes/misc/blade_step_5.json
 023b27f58ea9928d621be3dc9b35fb48e2f77536 data/last_smith/advancement/recipes/misc/bloodybamboo.json
+b8dade88a9fb015a07640effdbfb2a024896f87c data/last_smith/advancement/recipes/misc/bunshi.json
 f30c6472599a323633a316c1c7e187a9e9f74464 data/last_smith/advancement/recipes/misc/evil_shura.json
 232b15edcb77f707dc02f4fef447c3ea4a43c189 data/last_smith/advancement/recipes/misc/exorcism_ginkgo.json
 f79d0d52d5c6386fe297df7d2e7ccb4dd326dce2 data/last_smith/advancement/recipes/misc/exorcism_sakura.json
@@ -43,6 +49,7 @@ d3cef2e7b68a8d892e19218ec49335af1943c9e5 data/last_smith/advancement/recipes/mis
 36638619827e62cdfb044fc8cad898ddc4d07f11 data/last_smith/advancement/recipes/misc/sakura_steel.json
 f0d607208da8bf09de1137b52809d007968d47b1 data/last_smith/advancement/recipes/misc/silverbamboo_top.json
 d96009bab3ebd9bce7695860917e0657c4f194a5 data/last_smith/advancement/recipes/misc/slashblade_from_bamboolight.json
+606ed4951765a6630329a0a6f45fb02b18e76b1d data/last_smith/advancement/recipes/misc/smith_guide.json
 ad700df92d5f3d3038709c4d68cd76852666e42a data/last_smith/advancement/recipes/misc/yakibatsuchi.json
 785ceb5956607beaafc9245a5504fbfe5c6bf503 data/last_smith/advancement/recipes/misc/yamato_full.json
 f04560ec093931a9fe646c5b929938e319cdd137 data/last_smith/advancement/recipes/research/research/scroll_basic.json
@@ -108,6 +115,7 @@ ec670c9d4f3ead64abb430728d4a7045632a5a28 data/last_smith/recipe/blade_step_2.jso
 e21ffe2877b91fdef97f799c1229bbdd5f7c2bb3 data/last_smith/recipe/blade_step_3.json
 88cac957e1016ac730a4478daa7dd5c006001bae data/last_smith/recipe/blade_step_5.json
 f46b00833ba89432541decfc17ea0944c44da841 data/last_smith/recipe/bloodybamboo.json
+1b667109047ed232e948f0dd11754c42647c9991 data/last_smith/recipe/bunshi.json
 cdc6d3935c899c91e18bb4f7deab575dee5cecc3 data/last_smith/recipe/eievui.json
 a1fc6160a43322a204e8368436f1d66b23f67e61 data/last_smith/recipe/evil_shura.json
 4a6b18bef409921464d94855d69c274465fd0aa9 data/last_smith/recipe/exorcism_ginkgo.json
@@ -121,6 +129,7 @@ e4dda309c08d3c5c4b3270a1338b00fb9bf73897 data/last_smith/recipe/kataware_exorcis
 5f7c5843ca636352c34215b2bb7877723fdd00be data/last_smith/recipe/kataware_exorcism_sakura.json
 52757e37e06faa9d9bedb22a193ca841e3333ab4 data/last_smith/recipe/kataware_exorcism_yuki.json
 0543ac66813fbbb73a2c15291cc1bbc20186803f data/last_smith/recipe/kusabimaru.json
+98b36971fea01cf42fa1d5779650598e4d763b46 data/last_smith/recipe/munin_from_tachyon.json
 5b171e93462b25adbf25255f13e167ce8005ae95 data/last_smith/recipe/muramasa_chizuki.json
 446cba27c473748b2dd6667cfa7ed244cf77b667 data/last_smith/recipe/muramasa_kagura.json
 d94fed95ac11b76d8664ef9b5f9f42458eb7666d data/last_smith/recipe/nagasada.json
@@ -186,7 +195,12 @@ a06bdc6bfb5e97cc6fcfad5d76134c55c8ea6ca1 data/last_smith/recipe/sakura_full.json
 0a10ae51da2faaec716d657f7af85833a1e66680 data/last_smith/recipe/sakura_steel.json
 0ea721236f220a5da7767c4734714983cc6deab4 data/last_smith/recipe/silverbamboo_top.json
 ca285c6c762932551fdd673294e3e6486c6df1a3 data/last_smith/recipe/slashblade_from_bamboolight.json
+74ab9a072ae2b26a990b6508f9ade8b8b669c647 data/last_smith/recipe/smith_guide.json
 a11678bad582491974a6ee11283ef18d0e49e3bb data/last_smith/recipe/sweapon.json
+d2a0f1121ad90db000b62d76c463e86fa3ed0dcb data/last_smith/recipe/uma_cafe.json
+a6517b70af83b86bd5dbde996720bd8309d942f2 data/last_smith/recipe/uma_digital.json
+4c3b99f9e9f355b9135acc396a325c53d28ca687 data/last_smith/recipe/uma_rice_shower.json
+cef0555b50a71261a52c8ee971bf4ff710e1e284 data/last_smith/recipe/uma_tachyon.json
 f35cdbf2025b81dec77102675e7d0d0bc0825d2d data/last_smith/recipe/yakibatsuchi.json
 aefdf377df6fb00fa3273e05ac46acf674a2c426 data/last_smith/recipe/yamato_full.json
 81faf03716f1f22bcf08fb13efd3880846990baf data/slashblade/advancement/recipes/misc/ruby.json

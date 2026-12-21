@@ -47,6 +47,9 @@
           "carryType": "ninja",
           "comboRoot": "slashblade:standby",
           "defaultBewitched": true,
+          "defaultSwordTypes": [
+            "bewitched"
+          ],
           "effectColor": -9764864,
           "effectColorInverse": false,
           "killCount": 0,

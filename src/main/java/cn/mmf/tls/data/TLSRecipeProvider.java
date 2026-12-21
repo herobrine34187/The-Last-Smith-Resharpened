@@ -16,6 +16,8 @@ import mods.flammpfeil.slashblade.registry.SlashBladeItems;
 import mods.flammpfeil.slashblade.registry.slashblade.EnchantmentDefinition;
 import mods.flammpfeil.slashblade.registry.slashblade.SlashBladeDefinition;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -24,6 +26,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -57,6 +60,9 @@ public class TLSRecipeProvider extends AbstractRecipeProvider {
         addShapedRecipes(consumer);
         addShapedBladeRecipes(consumer);
         addBladeSmithingRecipes(consumer);
+        // 2026-12-21:14-35 Generate the previously handwritten optional-mod recipes via datagen.
+        // 2026-12-21:14-35 将此前手写的可选模组配方纳入数据生成。
+        addIntegrationRecipes(consumer);
 
         SimpleCookingRecipeBuilder.blasting(
                         Ingredient.of(BLADE_UNFINISHED_2.get()),
@@ -632,8 +638,8 @@ public class TLSRecipeProvider extends AbstractRecipeProvider {
                 SlashBladeIngredient.of(tlsLoc("sweapon")),
                 tlsLoc("slashblade"));
 
-        // 2026-06-13:17-35: bunshi recipe depends on energyblade (conditional), kept as TODO
-        // TODO: bunshi recipe — requires energyblade mod for 1.21.1
+        // 2026-12-21:14-35 Bunshi and the remaining optional-mod recipes are generated in addIntegrationRecipes.
+        // 2026-12-21:14-35 文始及其余可选模组配方改由 addIntegrationRecipes 生成。
     }
 
     // ─── 2026-06-13:17-35 Helper methods for blade smithing recipes ───
@@ -697,5 +703,108 @@ public class TLSRecipeProvider extends AbstractRecipeProvider {
 
     private static TagKey<Item> tag(String path) {
         return TagKey.create(Registries.ITEM, ResourceLocation.parse(path));
+    }
+
+    // 2026-12-21:14-35 Moved the remaining handwritten recipe JSON files into NeoForge recipe datagen.
+    // 2026-12-21:14-35 将剩余手写配方 JSON 迁移到 NeoForge 配方数据生成。
+    private void addIntegrationRecipes(RecipeOutput consumer) {
+        addBunshiRecipe(consumer);
+        addUmaBladeRecipes(consumer);
+        addPatchouliGuideRecipe(consumer);
+    }
+
+    // 2026-12-21:14-35 Bunshi (energyblade) smithing recipe, formerly data/last_smith/recipe/bunshi.json.
+    // 2026-12-21:14-35 文始（energyblade）锻造配方，原为 data/last_smith/recipe/bunshi.json。
+    private void addBunshiRecipe(RecipeOutput consumer) {
+        RecipeOutput output = consumer.withConditions(new ModLoadedCondition("energyblade"));
+        addBladeSmithing(output, "bunshi",
+                bladeItem(SCROLL_SHARPNESS.get()),
+                namedBladeBase(tlsLoc("roukanken"),
+                        req().name(tlsLoc("roukanken")).refineCount(10).build()),
+                namedBladeBase(null,
+                        req().name(ResourceLocation.fromNamespaceAndPath("energyblade", "hf_blade")).build(),
+                        optionalItem("energyblade", "forge_energy_blade")),
+                ResourceLocation.fromNamespaceAndPath("energyblade", "bunshi"));
+    }
+
+    // 2026-12-21:14-35 UMA blade shaped recipes, formerly data/last_smith/recipe/uma_*.json and munin_from_tachyon.json.
+    // 2026-12-21:14-35 马娘刀塑形配方，原为 data/last_smith/recipe/uma_*.json 与 munin_from_tachyon.json。
+    private void addUmaBladeRecipes(RecipeOutput consumer) {
+        RecipeOutput output = consumer.withConditions(new ModLoadedCondition("blades_derby"));
+        Item jewel = optionalItem("umapyoi", "jewel");
+        Ingredient sphere = Ingredient.of(SlashBladeItems.PROUDSOUL_SPHERE.get());
+
+        addUmaBladeRecipe(output, "munin_from_tachyon", AMAGUMO_MUNIN.location(), "c:dyes/light_gray",
+                namedBladeBase(null,
+                        req().name(ResourceLocation.fromNamespaceAndPath("blades_derby", "uma_tachyon")).build()),
+                sphere, jewel);
+        addUmaBladeRecipe(output, "uma_cafe",
+                ResourceLocation.fromNamespaceAndPath("blades_derby", "uma_cafe"), "c:dyes/black",
+                namedBladeBase(null, req().name(tlsLoc("nagasada")).refineCount(10).build()),
+                sphere, jewel);
+        addUmaBladeRecipe(output, "uma_digital",
+                ResourceLocation.fromNamespaceAndPath("blades_derby", "uma_digital"), "c:dyes/light_blue",
+                namedBladeBase(null, req().name(tlsLoc("nagasada")).refineCount(10).build()),
+                sphere, jewel);
+        addUmaBladeRecipe(output, "uma_rice_shower",
+                ResourceLocation.fromNamespaceAndPath("blades_derby", "uma_rice_shower"), "c:dyes/pink",
+                namedBladeBase(null, req().name(tlsLoc("nagasada")).refineCount(10).build()),
+                sphere, jewel);
+        addUmaBladeRecipe(output, "uma_tachyon",
+                ResourceLocation.fromNamespaceAndPath("blades_derby", "uma_tachyon"), "c:dyes/purple",
+                namedBladeBase(null, req().name(tlsLoc("amagumo_munin")).build()),
+                sphere, jewel);
+    }
+
+    // 2026-12-21:14-35 Shared shaped-blade builder for the five UMA recipes (SJD/JBJ/DJS layout).
+    // 2026-12-21:14-35 五个马娘刀配方共用的塑形刀构建方法（SJD/JBJ/DJS 布局）。
+    private void addUmaBladeRecipe(RecipeOutput consumer, String id, ResourceLocation blade,
+                                   String dyeTag, Ingredient bladeIngredient, Ingredient sphere, Item jewel) {
+        SlashBladeShapedRecipeBuilder.shaped(blade)
+                .pattern("SJD")
+                .pattern("JBJ")
+                .pattern("DJS")
+                .define('S', sphere)
+                .define('J', Ingredient.of(jewel))
+                .define('D', tagIngredient(dyeTag))
+                .define('B', bladeIngredient)
+                .unlockedBy(getHasName(jewel), has(jewel))
+                .save(consumer, TheLastSmith.prefix(id));
+    }
+
+    // 2026-12-21:14-35 Patchouli guide book recipe, formerly data/last_smith/recipe/smith_guide.json.
+    // 2026-12-21:14-35 Patchouli 手册配方，原为 data/last_smith/recipe/smith_guide.json。
+    private void addPatchouliGuideRecipe(RecipeOutput consumer) {
+        RecipeOutput output = consumer.withConditions(new ModLoadedCondition("patchouli"));
+        ItemStack guideBook = new ItemStack(optionalItem("patchouli", "guide_book"));
+        guideBook.set(patchouliBookComponent(), TheLastSmith.prefix("smith_guide"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, guideBook)
+                .requires(Items.BOOK)
+                .requires(SlashBladeItems.PROUDSOUL_TINY.get())
+                .unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+                .save(output, TheLastSmith.prefix("smith_guide"));
+    }
+
+    // 2026-12-21:14-35 Look up optional items by id so non-datagen code keeps no hard runtime dependency.
+    // 2026-12-21:14-35 按 ID 查找可选物品，使非数据生成代码不引入硬运行时依赖。
+    private static Item optionalItem(String namespace, String path) {
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, path));
+        if (item == Items.AIR) {
+            throw new IllegalStateException("Datagen requires optional item " + namespace + ":" + path
+                    + "; place the optional mod jar in run/mods before running runData");
+        }
+        return item;
+    }
+
+    // 2026-12-21:14-35 Resolve Patchouli's book data component without importing Patchouli classes.
+    // 2026-12-21:14-35 解析 Patchouli 的书本数据组件，避免导入 Patchouli 类。
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static DataComponentType<ResourceLocation> patchouliBookComponent() {
+        DataComponentType component = BuiltInRegistries.DATA_COMPONENT_TYPE.get(
+                ResourceLocation.fromNamespaceAndPath("patchouli", "book"));
+        if (component == null) {
+            throw new IllegalStateException("Datagen requires Patchouli's patchouli:book component; place Patchouli in run/mods");
+        }
+        return (DataComponentType<ResourceLocation>) component;
     }
 }

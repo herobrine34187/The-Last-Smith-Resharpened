@@ -6,7 +6,7 @@
     }
   ],
   "type": "slashblade:shaped_blade",
-  "blade": "blades_derby:uma_rice_shower",
+  "blade": "blades_derby:uma_tachyon",
   "category": "equipment",
   "key": {
     "B": {
@@ -15,12 +15,11 @@
         "slashblade:slashblade"
       ],
       "request": {
-        "name": "last_smith:nagasada",
-        "refine": 10
+        "name": "last_smith:amagumo_munin"
       }
     },
     "D": {
-      "tag": "c:dyes/pink"
+      "tag": "c:dyes/purple"
     },
     "J": {
       "item": "umapyoi:jewel"

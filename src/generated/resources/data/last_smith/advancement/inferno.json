@@ -64,6 +64,9 @@
           "carryType": "rninja",
           "comboRoot": "slashblade:standby",
           "defaultBewitched": true,
+          "defaultSwordTypes": [
+            "bewitched"
+          ],
           "effectColor": -18491,
           "effectColorInverse": false,
           "killCount": 0,

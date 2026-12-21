@@ -133,8 +133,10 @@ dependencies {
     compileOnly "curse.maven:blades-derby-1232462:8072667"
     // 高频刀（HF Blade）联动
     compileOnly "curse.maven:slashblade-hf-blade-1299888:8073054"
+    // 2026-12-21:14-40 Switched SJAP to the maintainer-provided 2.0.1 jar, which supports SlashBlade 2.2.2+.
+    // 2026-12-21:14-40 将 SJAP 切换为维护者提供的 2.0.1 jar，其支持 SlashBlade 2.2.2+。
     // 日系附属包（sjap）联动
-    compileOnly "curse.maven:sjap-310187:8072663"
+    compileOnly files("Documents/SJAP_Resharpened-1.21.1-2.0.1.jar")
 
     compileOnly "curse.maven:emi-580555:8081408"
 }
