@@ -6,7 +6,6 @@ import mods.flammpfeil.slashblade.SlashBlade;
 import mods.flammpfeil.slashblade.ability.StunManager;
 import mods.flammpfeil.slashblade.init.DefaultResources;
 import mods.flammpfeil.slashblade.registry.combo.ComboState;
-import mods.flammpfeil.slashblade.slasharts.JudgementCut;
 import mods.flammpfeil.slashblade.util.AttackManager;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -72,14 +71,17 @@ public class ComboStateRegistry {
                                             AttackManager.isPowered(entityIn) ? 1.6F : 1.1F))
                             .put(17, (entityIn) -> AttackManager.doSlash(entityIn, 40, true, true))
                             .put(19, (entityIn) -> AttackManager.doSlash(entityIn, 30, true, true))
-                            // 2026-10-06:18-45 Finisher: release the vanilla Judgement Cut (dimension slash).
-                            // 2026-10-06:18-45 收招：释放原版「次元斩」。
-                            .put(21, (entityIn) -> JudgementCut.doJudgementCut(entityIn))
                             .build())
-                    // 2026-10-06:16-30 Removed the UserPoseOverrider-based rotation; the API no longer exists in 1.21.1
-                    // and player rotation is handled by SlashBlade itself.
-                    // 2026-10-06:16-30 移除了基于 UserPoseOverrider 的旋转；该 API 在 1.21.1 已被移除，
-                    // 玩家旋转现由拔刀剑本体处理。
+                    // 2026-12-21:15-05 Restored the 1.20.1 360-degree spin with 2.2.3 rotation keyframes (72 degrees per tick on ticks 13-17, reset at 18).
+                    // 2026-12-21:15-05 使用 2.2.3 旋转关键帧恢复 1.20.1 的 360 度旋转（第 13-17 tick 每 tick 72 度，第 18 tick 归零）。
+                    .rotationKeyframe(13, 72)
+                    .rotationKeyframe(14, 144)
+                    .rotationKeyframe(15, 216)
+                    .rotationKeyframe(16, 288)
+                    .rotationKeyframe(17, 360)
+                    .rotationKeyframe(18, 0)
+                    // 2026-12-21:15-05 Removed the old extra Judgement Cut finisher; 2.2.3 releases it through the blade's judgement_cut SA state.
+                    // 2026-12-21:15-05 移除旧的额外次元斩收招；2.2.3 通过刀的 judgement_cut 斩击技状态正常释放。
                     .addHitEffect(StunManager::setStun)::build);
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A3_END = COMBO_STATE.register("odachi_combo_a3_end",
             ComboState.Builder.newInstance().startAndEnd(1013, 1061).priority(50)
@@ -94,8 +96,8 @@ public class ComboStateRegistry {
                     .next((entity) -> TheLastSmith.prefix("fushigiri_left"))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("fushigiri_right"))
                     .clickAction((entityIn) -> AttackManager.doSlash(entityIn, -30F, Vec3.ZERO, false, true, 1.5F))
-                    // 2026-10-06:16-30 UserPoseOverrider resetRot removed (API gone in 1.21.1).
-                    // 2026-10-06:16-30 移除 UserPoseOverrider resetRot（1.21.1 API 已不存在）。
+                    // 2026-12-21:15-05 No rotation keyframes are needed here: 2.2.3 reads rotation per ComboState (default 0), matching the old resetRot.
+                    // 2026-12-21:15-05 此处无需旋转关键帧：2.2.3 按 ComboState 独立读取旋转（默认 0），与旧的 resetRot 等价。
                     .addHitEffect(StunManager::setStun)::build);
 
     public static final DeferredHolder<ComboState, ComboState> FUSHIGIRI_RIGHT = COMBO_STATE.register("fushigiri_right",
@@ -103,8 +105,6 @@ public class ComboStateRegistry {
                     .next((entity) -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("fushigiri_finish"))
                     .clickAction((entityIn) -> AttackManager.doSlash(entityIn, 30F, Vec3.ZERO, false, true, 1.5F))
-                    // 2026-10-06:16-30 UserPoseOverrider resetRot removed (API gone in 1.21.1).
-                    // 2026-10-06:16-30 移除 UserPoseOverrider resetRot（1.21.1 API 已不存在）。
                     .addHitEffect(StunManager::setStun)::build);
 
     public static final DeferredHolder<ComboState, ComboState> FUSHIGIRI_FINISH = COMBO_STATE.register("fushigiri_finish",
@@ -113,22 +113,19 @@ public class ComboStateRegistry {
                     .nextOfTimeout(entity -> SlashBlade.prefix("none"))
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(0, AttackManager::playQuickSheathSoundAction).build())
-                    // 2026-10-06:16-30 UserPoseOverrider resetRot removed (API gone in 1.21.1).
-                    // 2026-10-06:16-30 移除 UserPoseOverrider resetRot（1.21.1 API 已不存在）。
                     .releaseAction(ComboState::releaseActionQuickCharge)::build);
 
-    // 注意：新版拔刀剑疑似修改了ComboState中elapsed属性的默认值，该值为0
-    // 且在传入的ticks == elapsed时，该action不会被执行
-    // 所以第一个put进入的tick必须大于0，否则该action将永远不会被执行
-    public static final DeferredHolder<ComboState, ComboState> IAI_CROSS = COMBO_STATE.register("iai_cross",
+    // 2026-12-21:15-05 Restored the 1.20.1 Ashina Cross state id, next=none, ticks 0/6 and non-critical slash calls; 2.2.3 processes tick 0 on a fresh state.
+    // 2026-12-21:15-05 恢复 1.20.1 苇名十字斩的状态 ID、next=none、tick 0/6 与非暴击斩击；2.2.3 对新状态会处理 tick 0。
+    public static final DeferredHolder<ComboState, ComboState> IAI_CROSS = COMBO_STATE.register("iai_cross_slash",
             ComboState.Builder.newInstance().startAndEnd(200, 218)
                     .priority(50)
                     .next(ComboState.TimeoutNext.buildFromFrame(9,
-                            entity -> SlashBlade.prefix("iai_cross")))
+                            entity -> SlashBlade.prefix("none")))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("iai_cross_end"))
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
-                            .put(1, (entityIn) -> AttackManager.doSlash(entityIn, -22.5F, false, true, 0.75f))
-                            .put(7, (entityIn) -> AttackManager.doSlash(entityIn, 180 - 82.5F, false, true, 0.75f))
+                            .put(0, (entityIn) -> AttackManager.doSlash(entityIn, -22.5F, false, false, 0.75f))
+                            .put(6, (entityIn) -> AttackManager.doSlash(entityIn, 180 - 82.5F, false, false, 0.75f))
                             .build())
                     .addHitEffect(StunManager::setStun)::build);
 
