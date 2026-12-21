@@ -14,8 +14,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ComboStateRegistry {
     public static final DeferredRegister<ComboState> COMBO_STATE = DeferredRegister.create(ComboState.REGISTRY_KEY,
             TheLastSmith.MODID);
+    // 2026-12-21:15-10 Enable the 2.2.3 native left-click combo channel on every TLS ComboState (covers air, block and charging clicks).
+    // 2026-12-21:15-10 为全部 TLS 自定义连招状态启用 2.2.3 原生左键连招通道（覆盖挥空、对准方块与蓄力期间左键）。
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A1 = COMBO_STATE.register("odachi_combo_a1",
-            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation)
                     .next(ComboState.TimeoutNext.buildFromFrame(17, entity -> TheLastSmith.prefix("odachi_combo_a2")))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("odachi_combo_a1_end"))
@@ -29,7 +31,7 @@ public class ComboStateRegistry {
                     ::build);
 
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A1_END = COMBO_STATE.register("odachi_combo_a1_end",
-            ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation)
                     .next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> SlashBlade.prefix("none"))
@@ -38,7 +40,7 @@ public class ComboStateRegistry {
                     .releaseAction(ComboState::releaseActionQuickCharge)::build);
 
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A2 = COMBO_STATE.register("odachi_combo_a2",
-            ComboState.Builder.newInstance().startAndEnd(814, 839).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(814, 839).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation)
                     .next(ComboState.TimeoutNext.buildFromFrame(8, entity -> TheLastSmith.prefix("odachi_combo_a3")))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("odachi_combo_a2_end"))
@@ -49,11 +51,11 @@ public class ComboStateRegistry {
                             ).build())
                     .addHitEffect(StunManager::setStun)::build);
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A2_END = COMBO_STATE.register("odachi_combo_a2_end",
-            ComboState.Builder.newInstance().startAndEnd(839, 877).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(839, 877).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("odachi_combo_a2_end2"))::build);
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A2_END2 = COMBO_STATE.register("odachi_combo_a2_end2",
-            ComboState.Builder.newInstance().startAndEnd(877, 894).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(877, 894).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> SlashBlade.prefix("none"))
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
@@ -61,7 +63,7 @@ public class ComboStateRegistry {
                     .releaseAction(ComboState::releaseActionQuickCharge)::build);
 
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A3 = COMBO_STATE.register("odachi_combo_a3",
-            ComboState.Builder.newInstance().startAndEnd(900, 1013).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(900, 1013).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation)
                     .next(ComboState.TimeoutNext.buildFromFrame(33, entity -> SlashBlade.prefix("none")))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("odachi_combo_a3_end"))
@@ -84,7 +86,7 @@ public class ComboStateRegistry {
                     // 2026-12-21:15-05 移除旧的额外次元斩收招；2.2.3 通过刀的 judgement_cut 斩击技状态正常释放。
                     .addHitEffect(StunManager::setStun)::build);
     public static final DeferredHolder<ComboState, ComboState> ODACHI_COMBO_A3_END = COMBO_STATE.register("odachi_combo_a3_end",
-            ComboState.Builder.newInstance().startAndEnd(1013, 1061).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(1013, 1061).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> SlashBlade.prefix("none"))
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
@@ -92,7 +94,7 @@ public class ComboStateRegistry {
                     .releaseAction(ComboState::releaseActionQuickCharge)::build);
 
     public static final DeferredHolder<ComboState, ComboState> FUSHIGIRI_LEFT = COMBO_STATE.register("fushigiri_left",
-            ComboState.Builder.newInstance().startAndEnd(400, 415).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(400, 415).priority(50).enableLeftClickCombo()
                     .next((entity) -> TheLastSmith.prefix("fushigiri_left"))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("fushigiri_right"))
                     .clickAction((entityIn) -> AttackManager.doSlash(entityIn, -30F, Vec3.ZERO, false, true, 1.5F))
@@ -101,14 +103,14 @@ public class ComboStateRegistry {
                     .addHitEffect(StunManager::setStun)::build);
 
     public static final DeferredHolder<ComboState, ComboState> FUSHIGIRI_RIGHT = COMBO_STATE.register("fushigiri_right",
-            ComboState.Builder.newInstance().startAndEnd(1816, 1859).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(1816, 1859).priority(50).enableLeftClickCombo()
                     .next((entity) -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("fushigiri_finish"))
                     .clickAction((entityIn) -> AttackManager.doSlash(entityIn, 30F, Vec3.ZERO, false, true, 1.5F))
                     .addHitEffect(StunManager::setStun)::build);
 
     public static final DeferredHolder<ComboState, ComboState> FUSHIGIRI_FINISH = COMBO_STATE.register("fushigiri_finish",
-            ComboState.Builder.newInstance().startAndEnd(1859, 1886).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(1859, 1886).priority(50).enableLeftClickCombo()
                     .next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> SlashBlade.prefix("none"))
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
@@ -119,7 +121,7 @@ public class ComboStateRegistry {
     // 2026-12-21:15-05 恢复 1.20.1 苇名十字斩的状态 ID、next=none、tick 0/6 与非暴击斩击；2.2.3 对新状态会处理 tick 0。
     public static final DeferredHolder<ComboState, ComboState> IAI_CROSS = COMBO_STATE.register("iai_cross_slash",
             ComboState.Builder.newInstance().startAndEnd(200, 218)
-                    .priority(50)
+                    .priority(50).enableLeftClickCombo()
                     .next(ComboState.TimeoutNext.buildFromFrame(9,
                             entity -> SlashBlade.prefix("none")))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("iai_cross_end"))
@@ -130,12 +132,12 @@ public class ComboStateRegistry {
                     .addHitEffect(StunManager::setStun)::build);
 
     public static final DeferredHolder<ComboState, ComboState> IAI_CROSS_END = COMBO_STATE.register("iai_cross_end",
-            ComboState.Builder.newInstance().startAndEnd(218, 281).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(218, 281).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("iai_cross_end2"))::build);
 
     public static final DeferredHolder<ComboState, ComboState> IAI_CROSS_END2 = COMBO_STATE.register("iai_cross_end2",
-            ComboState.Builder.newInstance().startAndEnd(281, 306).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(281, 306).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> SlashBlade.prefix("none"))
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
@@ -144,7 +146,7 @@ public class ComboStateRegistry {
 
     public static final DeferredHolder<ComboState, ComboState> SAKURA_BLISTERING_SWORDS = COMBO_STATE.register(
             "sakura_blistering_swords",
-            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(400, 459).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation)
                     .next(ComboState.TimeoutNext.buildFromFrame(15, entity -> SlashBlade.prefix("none")))
                     .nextOfTimeout(entity -> TheLastSmith.prefix("sakura_blistering_swords_end"))
@@ -155,7 +157,7 @@ public class ComboStateRegistry {
 
     public static final DeferredHolder<ComboState, ComboState> SAKURA_BLISTERING_SWORDS_END = COMBO_STATE.register(
             "sakura_blistering_swords_end",
-            ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50)
+            ComboState.Builder.newInstance().startAndEnd(459, 488).priority(50).enableLeftClickCombo()
                     .motionLoc(DefaultResources.ExMotionLocation).next(entity -> SlashBlade.prefix("none"))
                     .nextOfTimeout(entity -> SlashBlade.prefix("none"))
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
